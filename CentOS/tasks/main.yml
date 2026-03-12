@@ -1,0 +1,41 @@
+---
+# tasks file for CentOS
+- name: Install Elastic dependencies
+  dnf:
+    name:
+      - apt-transport-https
+      - ca-certificates
+      - curl
+      - gnupg
+      - lsb-release
+    state: present
+
+- name: install the Elastic GPG key
+  rpm_key:
+    key: https://artifacts.elastic.co/GPG-KEY-elasticsearch
+    state: present
+
+- name: Add Elastic repository
+  yum_repository:
+    name: elastic
+    description: Elastic repository
+    baseurl: https://artifacts.elastic.co/packages/7.x/yum
+    gpgcheck: yes
+    state: present
+
+- name: Install Elastic Stack in separate hosts (Elastic Search, Kibana, Logstash)
+  dnf:
+    name:
+      - elasticsearch
+      - kibana
+      - logstash
+    update_cache: true
+    state: present
+
+- name: Starting Elasticstack services
+  service:
+   name:
+    - elasticsearch
+    - kibana
+    - logstash
+   state: started

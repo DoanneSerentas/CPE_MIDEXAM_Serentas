@@ -1,0 +1,18 @@
+---
+# tasks file for Nagios
+- name: Install Nagios dependencies
+  apt:
+    name:
+      - autoconf
+      - gcc
+      - libc6
+      - make
+      - unzip
+      - wget
+    state: present
+
+- name: Download and Install Nagios
+  apt:
+    name:
+      - nagios4
+    state: present

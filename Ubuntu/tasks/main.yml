@@ -1,0 +1,41 @@
+---
+# tasks file for Ubuntu
+- name: Install Elastic dependencies
+  apt:
+    name:
+      - apt-transport-https
+      - ca-certificates
+      - curl
+      - gnupg
+      - lsb-release
+    state: present
+
+- name: install the Elastic GPG key
+  apt_key:
+    url: https://artifacts.elastic.co/GPG-KEY-elasticsearch
+    state: present
+
+- name: Add Elastic repository
+  apt_repository:
+    repo: "deb https://artifacts.elastic.co/packages/7.x/apt stable main"
+    state: present
+
+- name: Install Elastic Stack in separate hosts (Elastic Search, Kibana, Logstash)
+  apt:
+    name:
+      - elasticsearch
+      - kibana
+      - logstash
+    update_cache: true
+    state: present
+
+
+
+
+- name: Starting Elasticstack services
+  service:
+   name:
+    - elasticsearch
+    - kibana
+    - logstash
+   state: started

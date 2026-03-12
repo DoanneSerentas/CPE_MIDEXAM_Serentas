@@ -1,0 +1,25 @@
+---
+- hosts: ubuntu_servers
+  become: true
+  roles:
+    - Ubuntu
+
+- hosts: centos_servers
+  become: true
+  roles:
+    - CentOS
+
+- hosts: server1
+  become: true
+  roles:
+    - Nagios
+
+- hosts: ubuntu_servers
+  become: true
+  roles:
+    - lampstack
+
+- hosts: centos_servers
+  become: true
+  roles:
+    - lampstack_centos

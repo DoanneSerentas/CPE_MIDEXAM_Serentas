@@ -1,0 +1,9 @@
+---
+# tasks file for lampstack_centos
+- name: install lampstack dependencies for centos
+  dnf:
+    name:
+      - httpd
+      - mariadb-server
+      - php
+    state: present
